@@ -133,7 +133,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:480px){.chs{grid-template-columns:1fr}}
 </style>
 <main id="stage">
-<section class="stop launch on" id="launch" data-dock="hero" data-era="console" data-year="2026" data-label="出發" data-name="研究基準日 2026.12.05" data-ch="0">
+<section class="stop launch on" id="launch" data-dock="hero" data-nopilot="1" data-era="console" data-year="2026" data-label="出發" data-name="研究基準日 2026.12.05" data-ch="0">
   <div class="wrap">
     <div>
       <p class="tag r">企業經營研究簡報</p>
@@ -149,7 +149,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <li><button data-go="pillars" style="--c:#3fd08f"><i></i><b>行動路徑與結語</b><span>2027–2035・策略、路線圖、KPI</span></button></li>
       </ol>
     </div>
-    <div class="dockspot" aria-hidden="true"></div>
+    <figure class="cover r"><img src="art-cover.jpg" alt="Jonathan 坐在時光機駕駛座上，指向全息投影中的臺灣能源地圖、風機、電廠與輸電網" width="1600" height="900"><figcaption>台電經營與策略分析：穩定供電・能源轉型・永續未來</figcaption></figure>
   </div>
 </section>
 
@@ -177,33 +177,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:1100px){.hist{display:block}.scene{position:relative;inset:auto;height:44svh;min-height:240px;margin:-28px calc(-1*var(--g)) 18px}.scene .subj{transform:translateX(-240px)}.plate{width:100%}}
 </style>
 
-<section class="stop hist" id="y1888" data-era="sepia" data-year="1888" data-label="1888" data-name="電業萌芽" data-ch="1">
-  <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140d07"/><stop offset=".72" stop-color="#47301a"/><stop offset="1" stop-color="#6e4822"/></linearGradient>
-        <radialGradient id="gl1"><stop offset="0" stop-color="#ffd98c" stop-opacity=".9"/><stop offset=".35" stop-color="#e9a24a" stop-opacity=".32"/><stop offset="1" stop-color="#e9a24a" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1000" height="700" fill="url(#sk1)"/>
-      <path d="M0 560H60V520h60v25h80v-45l40-20 40 20v60h80v-30h70v30h70v-50l30-18 30 18v50h520v140H0z" fill="#2a1b0d"/>
-      <rect y="600" width="1000" height="100" fill="#170f08"/>
-      <g class="subj">
-        <circle class="glow" cx="800" cy="300" r="250" fill="url(#gl1)"/>
-        <g fill="#c7ab86" opacity=".28"><circle cx="590" cy="292" r="24"/><circle cx="612" cy="250" r="32"/><circle cx="596" cy="196" r="42"/><circle cx="632" cy="140" r="50"/></g>
-        <rect x="562" y="330" width="44" height="270" fill="#3b2614"/><rect x="554" y="318" width="60" height="16" fill="#5a3a1a"/>
-        <rect x="620" y="470" width="300" height="130" fill="#33210f"/><rect x="620" y="466" width="300" height="10" fill="#6a4520"/>
-        <g fill="#f3c77a" opacity=".85"><rect x="840" y="500" width="22" height="34" rx="11"/><rect x="876" y="500" width="22" height="34" rx="11"/></g>
-        <g transform="translate(700 484)"><circle r="104" fill="none" stroke="#c9975a" stroke-width="14"/><circle r="80" fill="none" stroke="#8a6233" stroke-width="3"/><g stroke="#c9975a" stroke-width="7"><line x1="-96" x2="96"/><line x1="-48" y1="-83" x2="48" y2="83"/><line x1="-48" y1="83" x2="48" y2="-83"/></g><circle r="17" fill="#e0b97c"/></g>
-        <line x1="700" y1="484" x2="808" y2="540" stroke="#e0b97c" stroke-width="9" stroke-linecap="round"/>
-        <rect x="800" y="528" width="100" height="30" rx="6" fill="#7a5229"/>
-        <line x1="800" y1="0" x2="800" y2="190" stroke="#2b1c0e" stroke-width="4"/>
-        <rect x="782" y="186" width="36" height="46" rx="4" fill="#9a7140"/><g stroke="#5a3d1d" stroke-width="3"><line x1="782" y1="200" x2="818" y2="200"/><line x1="782" y1="212" x2="818" y2="212"/><line x1="782" y1="224" x2="818" y2="224"/></g>
-        <path d="M786 232C786 252 740 264 740 312a60 60 0 0 0 120 0c0-48-46-60-46-80z" fill="rgba(255,228,170,.16)" stroke="#f5dcaa" stroke-width="3"/>
-        <path d="M792 234v58m16-58v58M792 292l4-14 4 14 4-14 4 14" fill="none" stroke="#fff0c8" stroke-width="3" stroke-linejoin="round"/>
-        <text class="lbl" x="600" y="652">蒸氣發電・點亮第一盞電燈</text>
-      </g>
-    </svg>
-  </div>
+<section class="stop hist arts" id="y1888" data-nopilot="1" data-side="r" data-era="sepia" data-year="1888" data-label="1888" data-name="電業萌芽" data-ch="1">
+  <div class="scene art" id="slides1888"><img class="sl on" src="art-1888-a.jpg" alt="Jonathan 坐在時光機上，指向清代臺灣的港口街景、廟宇與帆船，全息投影顯示臺灣地圖與建築" data-side="r" data-cap="清代臺灣港街：Jonathan 抵達電燈出現以前的臺灣" width="1600" height="900"><img class="sl" src="art-1888-b.jpg" alt="清代官員與西方工程師圍著臺灣地圖與鐵路、電線桿設計圖討論，Jonathan 在時光機中旁觀" data-side="l" data-cap="建設規劃：官員與工程師在地圖前討論鐵路、電報與電力" width="1600" height="900" loading="lazy"><img class="sl" src="art-1888-c.jpg" alt="臺北府城旁的興市公司發電機房，工人操作蒸氣發電機，民眾圍觀，Jonathan 以全息投影展示機房結構" data-side="l" data-cap="興市公司發電機房：蒸氣發電機開始運轉" width="1600" height="900" loading="lazy"><img class="sl" src="art-1888-d.jpg" alt="臺北府城門前，官員與民眾圍觀發電機與電燈，Jonathan 扶著眼鏡觀察" data-side="r" data-cap="臺北府城前：民眾第一次看見電燈亮起" width="1600" height="900" loading="lazy"><div class="slcap"><span id="slcap">清代臺灣港街：Jonathan 抵達電燈出現以前的臺灣</span><div class="sldots" id="sldots"><button type="button" data-k="0" aria-label="第 1 張：清代臺灣港街：Jonathan 抵達電燈出現以前的臺灣" aria-current="true"></button><button type="button" data-k="1" aria-label="第 2 張：建設規劃：官員與工程師在地圖前討論鐵路、電報與電力"></button><button type="button" data-k="2" aria-label="第 3 張：興市公司發電機房：蒸氣發電機開始運轉"></button><button type="button" data-k="3" aria-label="第 4 張：臺北府城前：民眾第一次看見電燈亮起"></button></div></div></div>
   <div class="plate">
     <div class="yr r">1888</div>
     <h2 class="r">電業萌芽</h2>
@@ -847,26 +822,8 @@ input[type=range]{width:100%;height:44px;background:transparent;accent-color:var
 .epi .plate{width:min(560px,100%)}
 .epi blockquote{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,3vw,40px);line-height:1.35;text-wrap:balance}
 </style>
-<section class="stop hist epi" id="epilogue" data-era="console" data-year="2026" data-label="返回 2026" data-name="結語" data-ch="4">
-  <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">
-      <defs><radialGradient id="gl9"><stop offset="0" stop-color="#9fd9ff" stop-opacity=".7"/><stop offset=".4" stop-color="#3fd08f" stop-opacity=".2"/><stop offset="1" stop-color="#3fd08f" stop-opacity="0"/></radialGradient></defs>
-      <g class="subj"><g transform="translate(760 392) scale(.8) translate(-760 -330)">
-        <circle class="glow" cx="760" cy="330" r="300" fill="url(#gl9)"/>
-        <g fill="none" stroke="#3fd08f" stroke-width="3" opacity=".85"><path d="M760 330H960M760 330V110M760 330l150 150M760 330l-150 160M760 330l-170-120M760 330l120-170"/></g>
-        <g fill="#3fd08f"><circle cx="960" cy="330" r="9"/><circle cx="760" cy="110" r="9"/><circle cx="910" cy="480" r="9"/><circle cx="610" cy="490" r="9"/><circle cx="590" cy="210" r="9"/><circle cx="880" cy="160" r="9"/></g>
-        <g transform="translate(760 330) scale(1.7) translate(-800 -300)">
-          <rect x="782" y="186" width="36" height="46" rx="4" fill="#c99b5e"/><g stroke="#7a5a2e" stroke-width="3"><line x1="782" y1="200" x2="818" y2="200"/><line x1="782" y1="212" x2="818" y2="212"/><line x1="782" y1="224" x2="818" y2="224"/></g>
-          <path d="M786 232C786 252 740 264 740 312a60 60 0 0 0 120 0c0-48-46-60-46-80z" fill="rgba(140,200,255,.12)" stroke="#dbeafb" stroke-width="2.5"/>
-          <rect x="784" y="288" width="32" height="32" rx="5" fill="#0c1a2e" stroke="#6fa8ff" stroke-width="2.5"/><g stroke="#6fa8ff" stroke-width="2"><path d="M790 288v-8M800 288v-8M810 288v-8M790 320v8M800 320v8M810 320v8M784 296h-8M784 312h-8M816 296h8M816 312h8"/></g>
-        </g></g>
-        <g stroke="#a7b6cc" stroke-width="4" fill="none"><path d="M520 640V520M880 640V540"/></g>
-        <g fill="#dbeafb"><path d="M520 520l-6-70 12 0z"/><path d="M520 520l64 26-6 10z"/><path d="M520 520l-58 38-6-10z"/><path d="M880 540l-5-56 10 0z"/><path d="M880 540l50 22-5 8z"/><path d="M880 540l-46 30-5-8z"/></g>
-        <g fill="#2f6fae" stroke="#9fc2ff" stroke-width="1.5"><path d="M600 640l20-40h90l-20 40z"/><path d="M720 640l20-40h90l-20 40z"/></g>
-      </g>
-      <line x1="0" y1="640" x2="1000" y2="640" stroke="rgba(111,168,255,.35)" stroke-width="2"/>
-    </svg>
-  </div>
+<section class="stop hist epi arts" id="epilogue" data-nopilot="1" data-side="r" data-era="console" data-year="2026" data-label="返回 2026" data-name="結語" data-ch="4">
+  <div class="scene art"><img class="sl on" src="art-epilogue.jpg" alt="Jonathan 在書房中指向全息投影的臺灣能源地圖，標題寫著結語：穩定供電、智慧轉型、永續發展" width="1600" height="900" loading="lazy"></div>
   <div class="plate">
     <div class="yr r" style="font-size:clamp(40px,5vw,64px)">1888 → 2035</div>
     <blockquote class="r">從第一盞電燈到 AI 時代，台電的使命始終是讓臺灣的發展有可靠的電力支撐。</blockquote>
@@ -1166,6 +1123,28 @@ body[data-dock=home] #pilot{--ps:.62;right:calc(var(--g) - 20px)}
   </div>
   <button class="bt-skip" id="btskip" type="button">略過開場 ▸</button>
 </div>
+<style>
+.cover{margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(95,227,255,.5);box-shadow:0 0 40px rgba(95,227,255,.18);background:#081426}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cover figcaption{padding:10px 14px;font-size:14px;color:#cfe9f2}
+.scene.art{background:#0b0d12}
+.scene.art .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.scene.art .sl.on{opacity:1}
+.epi .scene.art .sl{object-position:50% 0}
+.scene.art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 35%,transparent 65%,rgba(0,0,0,.35))}
+.slcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:6px 8px 6px 16px;border-radius:999px;background:rgba(6,14,24,.78);border:1px solid rgba(95,227,255,.4);color:#e8fbff;font-size:14px}
+.slcap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sldots{display:flex;gap:2px;flex:none}
+.sldots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center}
+.sldots button::after{content:"";width:10px;height:10px;border-radius:50%;background:rgba(232,251,255,.4)}
+.sldots button[aria-current=true]::after{background:#ffd27a;box-shadow:0 0 8px #ffd27a}
+.hist.arts .scene .subj{transform:none}
+.hist.arts .plate{width:min(440px,100%)}
+@media(min-width:1101px){.hist.arts .scene{top:var(--hud);bottom:var(--rail)}.epi.arts{align-items:flex-end}.epi.arts .plate{width:min(400px,100%);padding:20px 24px}.epi.arts blockquote{font-size:clamp(20px,1.8vw,26px)}.epi.arts .yr{font-size:clamp(30px,3vw,42px)!important}.hist.arts{padding-bottom:calc(var(--rail) + 80px)}.hist.arts[data-side=r]{justify-content:flex-end}.hist.arts .slcap{bottom:calc(var(--rail) + 18px)}}
+@media(max-width:1100px){.slcap{bottom:10px;font-size:13px}}
+body[data-nopilot="1"] #pilot{opacity:0;visibility:hidden}
+#pilot{transition:transform 1.1s cubic-bezier(.6,0,.2,1),right 1.1s cubic-bezier(.6,0,.2,1),opacity .5s,visibility .5s}
+</style>
 <div id="pilot" aria-label="Jonathan 駕駛的時空考察機，可拖曳旋轉">
   <div class="pshadow"></div>
   <canvas id="figc" aria-label="Jonathan 時空考察機公仔，可拖曳旋轉"></canvas>
@@ -1359,7 +1338,7 @@ function warp(color,dir,dur,mid){return new Promise(done=>{size();cv.classList.a
   requestAnimationFrame(frame)})}
 
 /* HUD */
-function hud(i){const s=stops[i];body.dataset.era=s.dataset.era;body.dataset.dock=s.dataset.dock||'dock';
+function hud(i){const s=stops[i];body.dataset.era=s.dataset.era;body.dataset.nopilot=s.dataset.nopilot||'';body.dataset.dock=s.dataset.dock||'dock';
   const hb=$('#hb');hb.textContent=s.dataset.label;hb.classList.toggle('s',s.dataset.label.length>5);$('#hs').textContent=s.dataset.name;if(FIG)FIG.setHolo(s.dataset.label,s.dataset.name);
   $('#eraName').textContent=`${s.dataset.label}・${s.dataset.name}`;
   const c=+s.dataset.ch;$('#eraSub').textContent=c?`第${'一二三四'[c-1]}章 ${CH[c]}`:'台電經營策略';
@@ -1491,7 +1470,7 @@ const pend=()=>{pd=null;pm.style.cursor=''};pm.addEventListener('pointerup',pend
 
 /* hologram beam from the projector to the active panel */
 const beam=$('#beam'),bp=$('#beamp'),bgr=$('#bgr'),emit=$('#pilot .emit'),hudEl=$('.hud'),railEl=$('.rail');
-function drawBeam(){const s=stops[cur];if(reading||!s||busy||innerWidth<900||s.classList.contains('launch')){beam.classList.remove('on');return}
+function drawBeam(){const s=stops[cur];if(reading||!s||busy||innerWidth<900||s.classList.contains('launch')||s.dataset.nopilot){beam.classList.remove('on');return}
   const tg=s.querySelector('.plate')||s.querySelector('.wrap');if(!tg){beam.classList.remove('on');return}
   const r=tg.getBoundingClientRect();let ex,ey;if(FIG){const q=FIG.emitter();if(!q){beam.classList.remove('on');return}ex=q.x;ey=q.y}else{const e=emit.getBoundingClientRect();ex=e.left+e.width/2;ey=e.top+e.height/2}
   const top=Math.max(r.top,hudEl.offsetHeight)+8,bot=Math.min(r.bottom,innerHeight-railEl.offsetHeight)-8;
@@ -1622,6 +1601,14 @@ function runBoot(){if(reduce.matches)return;
   addEventListener('keydown',kf,true);boot.onclick=finish;T.push(setTimeout(finish,3050))}
 $('#dreplay').onclick=()=>{closeDash();runBoot()};
 let showBoot=!reduce.matches;try{if(sessionStorage.getItem('tmBoot'))showBoot=false;sessionStorage.setItem('tmBoot','1')}catch(_){}
+
+
+/* ===== 1888 art slideshow ===== */
+{const box=$('#slides1888'),st=box.closest('.stop'),imgs=[...box.querySelectorAll('.sl')],dts=[...box.querySelectorAll('.sldots button')],cap=$('#slcap');let k=0,hold=false;
+ const show=n=>{k=(n+imgs.length)%imgs.length;imgs.forEach((m,j)=>m.classList.toggle('on',j===k));dts.forEach((d,j)=>d.setAttribute('aria-current',j===k?'true':'false'));cap.textContent=imgs[k].dataset.cap;st.dataset.side=imgs[k].dataset.side};
+ dts.forEach(d=>d.addEventListener('click',()=>show(+d.dataset.k)));
+ box.addEventListener('pointerenter',()=>hold=true);box.addEventListener('pointerleave',()=>hold=false);
+ let was=false,tk=0;setInterval(()=>{const on=reading||st.classList.contains('on');if(on&&!was){show(0);tk=0}was=on;if(!on||hold||reduce.matches||document.hidden)return;if(++tk>=6){tk=0;show(k+1)}},1000);}
 
 /* start */
 root.classList.add('tm');
