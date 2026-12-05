@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="tools">
     <span class="count" id="count">1 / 30</span>
-    <button class="btn" id="menuBtn" aria-haspopup="true">航程表</button>
+    <button class="btn" id="menuBtn" aria-haspopup="true" title="開啟全息航程儀表板（M）">航程儀表板</button>
     <button class="btn" id="modeBtn">全文閱讀</button>
   </div>
 </header>
@@ -969,10 +969,21 @@ input[type=range]{width:100%;height:44px;background:transparent;accent-color:var
   <button class="nav" id="next" aria-label="下一站"><span class="t">下一站</span> ›</button>
 </nav>
 <canvas id="warp" aria-hidden="true"></canvas>
-<div class="menu" id="menu" hidden>
-  <div class="mpanel" role="dialog" aria-label="航程表">
-    <div class="mhead"><h2>航程表</h2><button class="btn" id="menuClose">關閉</button></div>
-    <div id="mbody"></div>
+<div class="dash" id="menu" hidden role="dialog" aria-modal="true" aria-label="全息航程儀表板">
+  <div class="dash-in" id="dashIn">
+    <header class="dh">
+      <div><b>全息航程儀表板</b><span>時空考察機 原型機一號・駕駛員 Jonathan・點選任一站點，立即穿越蟲洞</span></div>
+      <button class="btn" id="menuClose" type="button">關閉</button>
+    </header>
+    <div class="dgrid">
+      <div class="dcomp" id="dcomp"><svg id="dsvg" role="group" aria-label="時空羅盤：每個圓點是一站，點選即可跳躍"></svg><div class="dtip" id="dtip" aria-hidden="true"></div></div>
+      <aside class="dside">
+        <section class="dprev" id="dprev" aria-live="polite"></section>
+        <div class="dchs" id="dchs" role="tablist" aria-label="章節"></div>
+        <ol class="dlist" id="dlist"></ol>
+      </aside>
+    </div>
+    <footer class="dfoot"><span>滑鼠點選站點直接跳躍・← → 選擇・Enter 跳躍・Esc 關閉・M 開啟儀表板</span><button type="button" class="dreplay" id="dreplay">重播開場動畫</button></footer>
   </div>
 </div>
 
@@ -1045,6 +1056,116 @@ body[data-dock=home] #pilot{--ps:.62;right:calc(var(--g) - 20px)}
 @media(max-width:899px){#pilot{--ps:.26}body[data-dock=hero] #pilot,body[data-dock=home] #pilot{--ps:.4}.tm .stop{padding-bottom:calc(var(--rail) + 200px)}.tm .launch,.tm .home{padding-bottom:calc(var(--rail) + 300px)}}
 @media(max-width:520px){#pilot{--ps:.2}body[data-dock=hero] #pilot,body[data-dock=home] #pilot{--ps:.3}}
 </style>
+<style>
+#worm{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;opacity:0;transition:opacity .3s}
+#worm.on{opacity:1;transition:none}
+.dash{position:fixed;inset:0;z-index:40;overflow:auto;color:#e8fbff;background:radial-gradient(ellipse at 38% 50%,rgba(6,40,58,.975),rgba(2,8,16,.99) 70%)}
+.dash[hidden]{display:none}
+.dash::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(95,227,255,.035) 0 1px,transparent 1px 4px)}
+.dash-in{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:100%;gap:14px;padding:16px var(--g) 14px;animation:dopen .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dopen{0%{opacity:0;transform:scale(.9)}35%{opacity:.6}100%{opacity:1;transform:none}}
+.dash.leaving .dash-in{animation:dleave .42s cubic-bezier(.6,0,.9,.4) forwards;transform-origin:var(--ox,50%) var(--oy,50%)}
+@keyframes dleave{to{opacity:0;transform:scale(2.2)}}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(95,227,255,.3)}
+.dh b{font-size:21px;color:#c8f6ff;text-shadow:0 0 14px rgba(95,227,255,.6)}
+.dh span{display:block;font-size:13px;color:#8fc6d2}
+.dash .btn{border-color:rgba(95,227,255,.45);color:#dff8ff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.9fr);gap:22px;min-height:0}
+.dcomp{position:relative;min-height:440px}
+#dsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#dsvg text{font-family:"Noto Sans TC",sans-serif}
+#dsvg .dr{fill:none;stroke:rgba(95,227,255,.2)}
+#dsvg .dr.d{stroke-dasharray:2 7}
+#dsvg .dspin{animation:spin 80s linear infinite}
+#dsvg .dsweep{animation:spin 7s linear infinite}
+#dsvg .dtrack{fill:none;stroke:rgba(95,227,255,.25);stroke-width:2}
+#dsvg .darc{fill:none;stroke-linecap:round;opacity:.5;cursor:pointer;transition:opacity .2s}
+#dsvg .darc:hover,#dsvg .darc.on{opacity:.95}
+#dsvg .dprog{fill:none;stroke:#5fe3ff;stroke-width:3;stroke-linecap:round;stroke-dasharray:6 6;animation:dflow 1.2s linear infinite}
+@keyframes dflow{to{stroke-dashoffset:-12}}
+#dsvg .dcl{fill:#cdeff7;font-size:13px;font-weight:700;text-anchor:middle}
+#dsvg .dcl tspan.s{font-weight:500;fill:#8fc6d2;font-size:12px}
+#dsvg .dn{cursor:pointer;outline:none}
+#dsvg .dn .b{fill:#061e2a;stroke:var(--c);stroke-width:2;transition:fill .2s}
+#dsvg .dn.past .b{fill:color-mix(in srgb,var(--c) 30%,#061e2a)}
+#dsvg .dn .t{font:700 11px Oxanium,sans-serif;fill:#e6fbff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#dsvg .dn .hit{fill:transparent}
+#dsvg .dn .hl{fill:none;stroke:#5fe3ff;stroke-width:2;opacity:0;transition:opacity .2s}
+#dsvg .dn:hover .hl,#dsvg .dn.sel .hl,#dsvg .dn:focus-visible .hl{opacity:1}
+#dsvg .dn.sel .b{fill:#0f4256}
+#dsvg .jm{fill:none;stroke:#e2b86a;stroke-width:3}
+#dsvg .jp{fill:none;stroke:#e2b86a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:jpulse 1.6s ease-out infinite}
+@keyframes jpulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+#dsvg .hub{cursor:pointer}
+#dsvg .hubt{fill:#ffd27a;font:700 20px Oxanium,sans-serif;text-anchor:middle}
+#dsvg .hubs{fill:#cdeff7;font-size:13px;text-anchor:middle}
+.dtip{position:absolute;pointer-events:none;padding:6px 10px;border-radius:8px;background:rgba(4,22,32,.92);border:1px solid rgba(95,227,255,.55);font-size:14px;white-space:nowrap;transform:translate(-50%,calc(-100% - 16px));opacity:0;transition:opacity .15s;box-shadow:0 0 16px rgba(95,227,255,.25)}
+.dtip b{font-family:Oxanium,sans-serif;color:#ffd27a;margin-right:6px}
+.dside{display:flex;flex-direction:column;gap:12px;min-height:0}
+.dprev{position:relative;padding:16px 18px;border-radius:16px;border:1px solid rgba(95,227,255,.5);background:linear-gradient(180deg,rgba(9,44,60,.92),rgba(5,26,38,.94));box-shadow:0 0 26px rgba(95,227,255,.16)}
+.dprev .dk{font-size:13px;color:#8fc6d2}
+.dprev .dy{font:700 clamp(36px,4vw,54px)/1.05 Oxanium,sans-serif;color:#ffd27a;text-shadow:0 0 16px rgba(255,190,90,.35);margin:4px 0}
+.dprev h3{font-size:22px;margin:0 0 6px;color:#fff}
+.dprev .dsum{font-size:15px;color:#b8dbe6;margin-bottom:10px;line-height:1.6}
+.dprev .dmeta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#8fc6d2;margin-bottom:12px}
+.dprev .dmeta b{color:#e8fbff;font-family:Oxanium,"Noto Sans TC",sans-serif}
+.dprev .go{background:#5fe3ff;color:#04202b}
+.dchs{display:flex;flex-wrap:wrap;gap:6px}
+.dchs button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(95,227,255,.35);background:rgba(6,30,42,.7);color:#cdeff7;font-size:14px}
+.dchs button[aria-selected=true]{background:var(--c);color:#04202b;border-color:var(--c);font-weight:700}
+.dlist{list-style:none;padding:0;margin:0;display:grid;gap:2px;overflow:auto;max-height:min(36vh,330px)}
+.dlist button{width:100%;min-height:44px;display:grid;grid-template-columns:2.4em 6.6em minmax(0,1fr);gap:8px;align-items:center;text-align:left;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:#dff8ff;font-size:15px}
+.dlist button span{font:700 13px Oxanium,sans-serif;color:#8fc6d2}
+.dlist button b{font:700 14px Oxanium,"Noto Sans TC",sans-serif;color:#ffd27a;white-space:nowrap}
+.dlist button:hover,.dlist button.sel{background:rgba(95,227,255,.14)}
+.dlist button.cur{box-shadow:inset 3px 0 0 #e2b86a}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#8fc6d2;border-top:1px solid rgba(95,227,255,.2);padding-top:10px}
+.dreplay{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(226,184,106,.5);background:transparent;color:#f0d9a8}
+.dash button:focus-visible,.dash .dn:focus-visible{outline:2px solid #5fe3ff;outline-offset:2px}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dcomp{min-height:min(92vw,520px)}.dlist{max-height:none}}
+#boot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;color:#dff8ff;cursor:pointer;background:radial-gradient(ellipse at 50% 42%,#0c2440,#02060c 70%)}
+#boot[hidden]{display:none}
+#boot.out{animation:btout .38s ease-in forwards}
+@keyframes btout{to{opacity:0;transform:scale(1.3)}}
+.bt-c{display:grid;justify-items:center;gap:12px;width:min(560px,90vw)}
+.bt-ring{width:min(280px,58vw);height:auto;overflow:visible}
+.bt-arc{stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);animation:btdraw 1.4s .15s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes btdraw{to{stroke-dashoffset:0}}
+.bt-lamps circle{opacity:.1;animation:btlamp .25s forwards;animation-delay:calc(.5s + var(--d) * 75ms)}
+@keyframes btlamp{to{opacity:1}}
+.bt-ticks{transform-origin:0 0;animation:btspin 2.8s cubic-bezier(.45,0,.1,1) forwards}
+@keyframes btspin{to{transform:rotate(720deg)}}
+.bt-hands{transform-origin:0 0;animation:spin .55s linear infinite}
+.bt-yr{font:700 clamp(46px,8vw,72px)/1 Oxanium,sans-serif;color:#ffd27a;text-shadow:0 0 18px rgba(255,180,80,.55);letter-spacing:.05em}
+.bt-log{width:100%;min-height:9.5em;font-size:15px;line-height:1.75;color:#bfe9f5}
+.bt-log p{margin:0;animation:btline .3s both}
+.bt-log p::before{content:"▸ ";color:#5fe3ff}
+@keyframes btline{from{opacity:0;transform:translateX(-8px)}}
+.bt-bar{width:100%;height:6px;border-radius:3px;background:rgba(95,227,255,.15);overflow:hidden}
+.bt-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d49a45,#5fe3ff);transition:width 2.6s linear}
+.bt-skip{position:fixed;right:max(4vw,16px);bottom:max(4vh,16px);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(95,227,255,.45);background:rgba(6,24,34,.85);color:#dff8ff}
+</style>
+<canvas id="worm" aria-hidden="true"></canvas>
+<div id="boot" hidden role="dialog" aria-label="時光機啟動動畫">
+  <div class="bt-c">
+    <svg class="bt-ring" viewBox="-125 -125 250 250" aria-hidden="true">
+      <defs><linearGradient id="btg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".5" stop-color="#d49a45"/><stop offset="1" stop-color="#7a4e1c"/></linearGradient>
+      <radialGradient id="btgl"><stop offset="0" stop-color="#5fe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fe3ff" stop-opacity="0"/></radialGradient></defs>
+      <circle r="112" fill="url(#btgl)"/>
+      <g class="bt-ticks" stroke="#9fd8ff" stroke-opacity=".55" stroke-width="2"><line x1="0.0" y1="-102.0" x2="0.0" y2="-116.0"/><line x1="10.7" y1="-101.4" x2="11.5" y2="-109.4"/><line x1="21.2" y1="-99.8" x2="22.9" y2="-107.6"/><line x1="31.5" y1="-97.0" x2="34.0" y2="-104.6"/><line x1="41.5" y1="-93.2" x2="44.7" y2="-100.5"/><line x1="51.0" y1="-88.3" x2="58.0" y2="-100.5"/><line x1="60.0" y1="-82.5" x2="64.7" y2="-89.0"/><line x1="68.3" y1="-75.8" x2="73.6" y2="-81.7"/><line x1="75.8" y1="-68.3" x2="81.7" y2="-73.6"/><line x1="82.5" y1="-60.0" x2="89.0" y2="-64.7"/><line x1="88.3" y1="-51.0" x2="100.5" y2="-58.0"/><line x1="93.2" y1="-41.5" x2="100.5" y2="-44.7"/><line x1="97.0" y1="-31.5" x2="104.6" y2="-34.0"/><line x1="99.8" y1="-21.2" x2="107.6" y2="-22.9"/><line x1="101.4" y1="-10.7" x2="109.4" y2="-11.5"/><line x1="102.0" y1="-0.0" x2="116.0" y2="-0.0"/><line x1="101.4" y1="10.7" x2="109.4" y2="11.5"/><line x1="99.8" y1="21.2" x2="107.6" y2="22.9"/><line x1="97.0" y1="31.5" x2="104.6" y2="34.0"/><line x1="93.2" y1="41.5" x2="100.5" y2="44.7"/><line x1="88.3" y1="51.0" x2="100.5" y2="58.0"/><line x1="82.5" y1="60.0" x2="89.0" y2="64.7"/><line x1="75.8" y1="68.3" x2="81.7" y2="73.6"/><line x1="68.3" y1="75.8" x2="73.6" y2="81.7"/><line x1="60.0" y1="82.5" x2="64.7" y2="89.0"/><line x1="51.0" y1="88.3" x2="58.0" y2="100.5"/><line x1="41.5" y1="93.2" x2="44.7" y2="100.5"/><line x1="31.5" y1="97.0" x2="34.0" y2="104.6"/><line x1="21.2" y1="99.8" x2="22.9" y2="107.6"/><line x1="10.7" y1="101.4" x2="11.5" y2="109.4"/><line x1="0.0" y1="102.0" x2="0.0" y2="116.0"/><line x1="-10.7" y1="101.4" x2="-11.5" y2="109.4"/><line x1="-21.2" y1="99.8" x2="-22.9" y2="107.6"/><line x1="-31.5" y1="97.0" x2="-34.0" y2="104.6"/><line x1="-41.5" y1="93.2" x2="-44.7" y2="100.5"/><line x1="-51.0" y1="88.3" x2="-58.0" y2="100.5"/><line x1="-60.0" y1="82.5" x2="-64.7" y2="89.0"/><line x1="-68.3" y1="75.8" x2="-73.6" y2="81.7"/><line x1="-75.8" y1="68.3" x2="-81.7" y2="73.6"/><line x1="-82.5" y1="60.0" x2="-89.0" y2="64.7"/><line x1="-88.3" y1="51.0" x2="-100.5" y2="58.0"/><line x1="-93.2" y1="41.5" x2="-100.5" y2="44.7"/><line x1="-97.0" y1="31.5" x2="-104.6" y2="34.0"/><line x1="-99.8" y1="21.2" x2="-107.6" y2="22.9"/><line x1="-101.4" y1="10.7" x2="-109.4" y2="11.5"/><line x1="-102.0" y1="0.0" x2="-116.0" y2="0.0"/><line x1="-101.4" y1="-10.7" x2="-109.4" y2="-11.5"/><line x1="-99.8" y1="-21.2" x2="-107.6" y2="-22.9"/><line x1="-97.0" y1="-31.5" x2="-104.6" y2="-34.0"/><line x1="-93.2" y1="-41.5" x2="-100.5" y2="-44.7"/><line x1="-88.3" y1="-51.0" x2="-100.5" y2="-58.0"/><line x1="-82.5" y1="-60.0" x2="-89.0" y2="-64.7"/><line x1="-75.8" y1="-68.3" x2="-81.7" y2="-73.6"/><line x1="-68.3" y1="-75.8" x2="-73.6" y2="-81.7"/><line x1="-60.0" y1="-82.5" x2="-64.7" y2="-89.0"/><line x1="-51.0" y1="-88.3" x2="-58.0" y2="-100.5"/><line x1="-41.5" y1="-93.2" x2="-44.7" y2="-100.5"/><line x1="-31.5" y1="-97.0" x2="-34.0" y2="-104.6"/><line x1="-21.2" y1="-99.8" x2="-22.9" y2="-107.6"/><line x1="-10.7" y1="-101.4" x2="-11.5" y2="-109.4"/></g>
+      <circle class="bt-arc" r="92" fill="none" stroke="url(#btg)" stroke-width="16" pathLength="100"/>
+      <circle r="78" fill="none" stroke="#4a2e10" stroke-width="2"/>
+      <g class="bt-lamps" fill="#ffb347"><circle cx="0.0" cy="-92.0" r="3.4" style="--d:0"/><circle cx="31.5" cy="-86.5" r="3.4" style="--d:1"/><circle cx="59.1" cy="-70.5" r="3.4" style="--d:2"/><circle cx="79.7" cy="-46.0" r="3.4" style="--d:3"/><circle cx="90.6" cy="-16.0" r="3.4" style="--d:4"/><circle cx="90.6" cy="16.0" r="3.4" style="--d:5"/><circle cx="79.7" cy="46.0" r="3.4" style="--d:6"/><circle cx="59.1" cy="70.5" r="3.4" style="--d:7"/><circle cx="31.5" cy="86.5" r="3.4" style="--d:8"/><circle cx="0.0" cy="92.0" r="3.4" style="--d:9"/><circle cx="-31.5" cy="86.5" r="3.4" style="--d:10"/><circle cx="-59.1" cy="70.5" r="3.4" style="--d:11"/><circle cx="-79.7" cy="46.0" r="3.4" style="--d:12"/><circle cx="-90.6" cy="16.0" r="3.4" style="--d:13"/><circle cx="-90.6" cy="-16.0" r="3.4" style="--d:14"/><circle cx="-79.7" cy="-46.0" r="3.4" style="--d:15"/><circle cx="-59.1" cy="-70.5" r="3.4" style="--d:16"/><circle cx="-31.5" cy="-86.5" r="3.4" style="--d:17"/></g>
+      <path d="M0-40 34.6-20V20L0 40-34.6 20V-20Z" fill="#6e4720" stroke="#f0c878" stroke-width="3" stroke-linejoin="round"/>
+      <g class="bt-hands" stroke="#5fe3ff" stroke-width="5" stroke-linecap="round"><path d="M0 0V-28M0 0 20 10"/></g>
+      <circle r="5" fill="#eaffff"/>
+    </svg>
+    <div class="bt-yr" id="btyr" aria-hidden="true">0000</div>
+    <div class="bt-log" id="btlog"></div>
+    <div class="bt-bar"><i id="btbar"></i></div>
+  </div>
+  <button class="bt-skip" id="btskip" type="button">略過開場 ▸</button>
+</div>
 <div id="pilot" aria-label="Jonathan 駕駛的時空考察機，可拖曳旋轉">
   <div class="pshadow"></div>
   <canvas id="figc" aria-label="Jonathan 時空考察機公仔，可拖曳旋轉"></canvas>
@@ -1212,7 +1333,6 @@ stops.forEach(s=>s.querySelectorAll('.r').forEach((e,i)=>e.style.setProperty('--
 
 /* rail + menu */
 $('#track').innerHTML=stops.map((s,i)=>`<button class="dot" data-i="${i}" data-ch="${s.dataset.ch}" title="${s.dataset.label}・${s.dataset.name}" aria-label="${s.dataset.label} ${s.dataset.name}"></button>`).join('');
-$('#mbody').innerHTML=CH.map((c,k)=>{const items=stops.map((s,i)=>[s,i]).filter(([s])=>+s.dataset.ch===k);return `<p class="mch" style="--c:${CHC[k]}">${k?'第'+'一二三四'[k-1]+'章・':''}${c}</p><ul class="mlist">${items.map(([s,i])=>`<li><button data-i="${i}"><span>${s.dataset.label}</span>${s.dataset.name}</button></li>`).join('')}</ul>`}).join('');
 const dots=$$('.dot'),mitems=$$('.mlist button');
 
 /* year tubes */
@@ -1249,18 +1369,18 @@ function hud(i){const s=stops[i];body.dataset.era=s.dataset.era;body.dataset.doc
   $('#prev').disabled=i===0;$('#next').disabled=i===N-1;
   try{history.replaceState(null,'','#'+s.id)}catch(e){}}
 
-function go(i,instant){i=Math.max(0,Math.min(N-1,i));
+function go(i,instant,force){i=Math.max(0,Math.min(N-1,i));
   if(reading){stops[i].scrollIntoView({behavior:reduce.matches||instant?'auto':'smooth'});return}
   if(i===cur||busy)return;
   const prev=cur>=0?stops[cur]:null,next=stops[i];const y=+next.dataset.year;
-  const travel=!instant&&!reduce.matches&&prev&&((prev.dataset.era!==next.dataset.era&&+prev.dataset.year!==y)||!!next.dataset.warp);
+  const travel=!instant&&!reduce.matches&&prev&&((prev.dataset.era!==next.dataset.era&&+prev.dataset.year!==y)||!!next.dataset.warp||!!force);
   const dir=prev?(Math.sign(y-+prev.dataset.year)||1):1;
-  const dur=travel?Math.max(next.dataset.warp?1500:0,900+Math.min(700,Math.abs(y-shown)*5)):0;
+  const dur=travel?Math.max(next.dataset.warp?1500:force?1300:0,900+Math.min(700,Math.abs(y-shown)*5)):0;
   cur=i;
   const swap=()=>{stops.forEach(s=>s.classList.toggle('on',s===next));next.scrollTop=0;$('#pilot').classList.remove('away');hud(i)};
   const rd=instant||reduce.matches?0:(travel?dur:520);roll(y,rd);
   const tk=++tubeTok;if(next.dataset.tubes){const tx=next.dataset.tubes;setTimeout(()=>{if(tk===tubeTok)tubes.forEach((t,q)=>t.textContent=tx[q]||'')},rd+40)}
-  if(travel){busy=true;root.classList.add('travel');if(FIG)FIG.setWarp(1);warp(WARPC[next.dataset.era]||'#fff',dir,dur,swap).then(()=>{busy=false;root.classList.remove('travel');if(FIG)FIG.setWarp(0)})}else swap()}
+  if(travel){busy=true;root.classList.add('travel');if(FIG)FIG.setWarp(1);travelFx(WARPC[next.dataset.era]||'#fff',dir,dur,swap).then(()=>{busy=false;root.classList.remove('travel');if(FIG)FIG.setWarp(0)})}else swap()}
 
 /* reading mode */
 const io=new IntersectionObserver(es=>{if(!reading)return;for(const e of es)if(e.isIntersecting){const i=stops.indexOf(e.target);if(i!==cur){cur=i;roll(+e.target.dataset.year,350);hud(i)}}},{threshold:.4});
@@ -1271,20 +1391,20 @@ function setRead(on){reading=on;root.classList.toggle('tm',!on);root.classList.t
 
 /* inputs */
 const idOf=id=>stops.findIndex(s=>s.id===id);
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeMenu();const i=idOf(g.dataset.go);if(i>=0)go(i)}
-  const d=e.target.closest('.dot,.mlist button');if(d){closeMenu();go(+d.dataset.i)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeMenu();const i=idOf(g.dataset.go);if(i>=0)go(i,false,true)}
+  const d=e.target.closest('.dot');if(d){closeMenu();go(+d.dataset.i,false,Math.abs(+d.dataset.i-cur)>1)}});
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
 $('#modeBtn').onclick=()=>setRead(!reading);
 const menu=$('#menu');
-function closeMenu(){if(!menu.hidden){menu.hidden=true;$('#menuBtn').focus({preventScroll:true})}}
-$('#menuBtn').onclick=()=>{menu.hidden=false;const on=$('.mlist button.on')||$('.mlist button');on.focus()};
+function closeMenu(){closeDash()}
+$('#menuBtn').onclick=()=>openDash();
 $('#menuClose').onclick=closeMenu;
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();return}
+addEventListener('keydown',e=>{if(!boot.hidden)return;if(e.key==='Escape'){closeMenu();return}
   if(!menu.hidden||reading||e.target.closest('input,textarea,select'))return;
   if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();go(cur+1)}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
-  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1)});
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='m'||e.key==='M')openDash()});
 let lock=0;
 stops.forEach(s=>s.addEventListener('scroll',()=>{lock=Date.now()+450},{passive:true}));
 addEventListener('wheel',e=>{if(reading||!menu.hidden||Math.abs(e.deltaY)<20||e.target.closest('input,#pilot'))return;const s=stops[cur];const now=Date.now();if(now<lock)return;
@@ -1385,12 +1505,131 @@ const figc=$('#figc');
 try{FIG=typeof createFigurine==='function'?createFigurine(figc,{background:false,dist:5.1,yaw:-.62,pitch:.2,sway:reduce.matches?0:.3,scale:.8,maxScale:1,holoBig:'2026',holoSmall:'台電經營策略'}):null}catch(_){FIG=null}
 if(FIG)pilot.classList.add('fig');else figc.remove();
 
+
+/* ===== wormhole travel effect (WebGL, falls back to the streak warp) ===== */
+const wc=$('#worm');let WG=null;const WU={};
+try{const gl=wc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+  if(gl){const vsrc='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fsrc=['precision mediump float;','uniform vec2 uRes;uniform float uT;uniform float uK;uniform float uDir;uniform vec3 uC2;',
+    'float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}',
+    'float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}',
+    'void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes.y;float k=uK;float e=sin(k*3.14159);',
+    'float r=length(uv);float a=atan(uv.y,uv.x);float z=.42/(r+.03);',
+    'float sp=z+uT*(2.+7.*e)*uDir;float tw=a+z*.35*uDir+uT*.7;vec2 cs=vec2(cos(tw),sin(tw));',
+    'float n=n2(cs*2.2+vec2(sp*.9,sp*.3))*.6+n2(cs*4.6-vec2(sp*1.7,0.))*.4;',
+    'float bands=.5+.5*sin(sp*3.+n*5.);vec3 c1=vec3(.1,.03,.3);',
+    'vec3 col=mix(c1,uC2,bands)*(.25+1.3*n);',
+    'col+=vec3(.75,.95,1.)*pow(.5+.5*sin(sp*7.),14.)*.6;',
+    'col*=.35+.65*smoothstep(0.,.5,r);col+=uC2*exp(-r*5.)*1.2+vec3(1.)*exp(-r*11.)*(.4+e);',
+    'col*=1.-.45*smoothstep(.5,1.8,r);',
+    'float ri=k/.22*2.3;float mi=1.-smoothstep(ri-.15,ri,r);',
+    'float ro=(k-.78)/.22*2.3;float mo=k>.78?smoothstep(ro-.15,ro,r):1.;',
+    'float al=mi*mo;gl_FragColor=vec4(col*al,al);}'].join('\n');
+    const mk=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
+    const v=mk(gl.VERTEX_SHADER,vsrc),f=mk(gl.FRAGMENT_SHADER,fsrc);
+    if(v&&f){const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+      if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+        ['uRes','uT','uK','uDir','uC2'].forEach(n=>WU[n]=gl.getUniformLocation(pr,n));WG=gl;}}}}catch(_){WG=null}
+const hexRGB=h=>{const n=parseInt(h.replace('#',''),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
+function worm(col,dir,dur,mid,k0){return new Promise(done=>{
+  if(!WG){if(mid)warp(col,dir,dur,mid).then(done);else done();return}
+  const gl=WG,dpr=Math.min(1.5,window.devicePixelRatio||1);wc.width=Math.round(innerWidth*dpr*.6);wc.height=Math.round(innerHeight*dpr*.6);
+  wc.classList.add('on');const c2=hexRGB(col);const t0=performance.now();let swapped=!mid;const ks=k0||0;
+  const f=now=>{const k=Math.min(1,ks+(now-t0)/dur*(1-ks));
+    gl.viewport(0,0,wc.width,wc.height);gl.uniform2f(WU.uRes,wc.width,wc.height);gl.uniform1f(WU.uT,(now-t0)/1000);gl.uniform1f(WU.uK,k);gl.uniform1f(WU.uDir,dir);gl.uniform3f(WU.uC2,c2[0],c2[1],c2[2]);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!swapped&&k>=.5){swapped=true;mid()}
+    if(k<1)requestAnimationFrame(f);else{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);wc.classList.remove('on');done()}};
+  requestAnimationFrame(f)})}
+function travelFx(col,dir,dur,mid){return WG?worm(col,dir,Math.max(dur,1200),mid):warp(col,dir,dur,mid)}
+
+/* ===== holographic voyage dashboard ===== */
+const dash=menu,dsvg=$('#dsvg'),dtip=$('#dtip'),dprev=$('#dprev'),dlist=$('#dlist'),dchs=$('#dchs'),dcomp=$('#dcomp');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const CHN=['出發點','第一章','第二章','第三章','第四章'];
+const SUM=stops.map(st=>{const p=[...st.querySelectorAll('p')].find(x=>!x.closest('.src,.note,.figs,.miles,.hint,.dmeta')&&!/\b(src|note|hint|tag)\b/.test(x.className)&&x.textContent.trim().length>12);
+  const h=st.querySelector('h2,h1');let t=(p?p.textContent:(h?h.textContent:'')).trim().replace(/\s+/g,' ');return t.length>80?t.slice(0,78)+'…':t});
+let dsel=0,dch=0,DG=null,lastPT='mouse';
+const chOf=i=>+stops[i].dataset.ch;
+function arcD(cx,cy,R,a1,a2){const x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1),x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2);return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${R} ${R} 0 ${a2-a1>Math.PI?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`}
+function dDraw(){const W=dsvg.clientWidth,H=dsvg.clientHeight;const S=Math.min(W,H);if(!S)return;
+  const small=S<520;const cx=W/2,cy=H/2,R=S*.355,nr=Math.max(small?9:11,S*.024);
+  const pos=[];let u=0;for(let i=1;i<N;i++){if(i>1&&stops[i].dataset.ch!==stops[i-1].dataset.ch)u+=1.6;pos[i]=u;u+=1}
+  const T=u+1.6,unit=2*Math.PI/T,ang=[];for(let i=1;i<N;i++)ang[i]=-Math.PI/2+unit*(pos[i]+1.3);
+  const xy=i=>i===0?[cx,cy]:[cx+R*Math.cos(ang[i]),cy+R*Math.sin(ang[i])];
+  DG={cx,cy,R,S,xy};
+  let h=`<defs><clipPath id="dclip"><circle cx="${cx}" cy="${cy-S*.035}" r="${S*.085}"/></clipPath><linearGradient id="dsw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fe3ff" stop-opacity="0"/><stop offset="1" stop-color="#5fe3ff" stop-opacity=".28"/></linearGradient></defs>`;
+  h+=`<g class="dsweep" style="transform-origin:${cx}px ${cy}px"><path d="M${cx} ${cy}L${cx+S*.48} ${cy}A${S*.48} ${S*.48} 0 0 0 ${(cx+S*.48*Math.cos(-.7)).toFixed(1)} ${(cy+S*.48*Math.sin(-.7)).toFixed(1)}Z" fill="url(#dsw)"/></g>`;
+  h+=`<circle class="dr" cx="${cx}" cy="${cy}" r="${S*.49}"/><circle class="dr d" cx="${cx}" cy="${cy}" r="${S*.43}"/><circle class="dr d" cx="${cx}" cy="${cy}" r="${S*.27}"/><circle class="dr" cx="${cx}" cy="${cy}" r="${S*.165}"/>`;
+  let tk='';for(let k=0;k<120;k++){const a=k*Math.PI/60,r1=S*.455,r2=S*(k%10?.468:.48);tk+=`<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}"/>`}
+  h+=`<g class="dspin" stroke="#5fe3ff" stroke-opacity=".45" style="transform-origin:${cx}px ${cy}px">${tk}</g>`;
+  h+=`<circle class="dtrack" cx="${cx}" cy="${cy}" r="${R}"/>`;
+  for(let c=1;c<=4;c++){const ids=stops.map((x,i)=>i).filter(i=>i>0&&chOf(i)===c);if(!ids.length)continue;const a1=ang[ids[0]]-unit*.5,a2=ang[ids[ids.length-1]]+unit*.5;
+    h+=`<path class="darc" data-ch="${c}" d="${arcD(cx,cy,R,a1,a2)}" stroke="${CHC[c]}" stroke-width="${(S*.05).toFixed(1)}"><title>${esc(CHN[c]+' '+CH[c])}</title></path>`;
+    const am=(a1+a2)/2,lr=R*.7;if(!small)h+=`<text class="dcl" x="${(cx+lr*Math.cos(am)).toFixed(1)}" y="${(cy+lr*Math.sin(am)).toFixed(1)}"><tspan x="${(cx+lr*Math.cos(am)).toFixed(1)}" dy="-.2em">${CHN[c]}</tspan><tspan class="s" x="${(cx+lr*Math.cos(am)).toFixed(1)}" dy="1.35em">${esc(CH[c])}</tspan></text>`}
+  if(cur>0)h+=`<path class="dprog" d="${arcD(cx,cy,R,ang[1]-unit*.5,ang[cur])}"/>`;
+  for(let i=1;i<N;i++){const[x,y]=xy(i);const c=CHC[chOf(i)];
+    h+=`<g class="dn${i<cur?' past':''}${i===cur?' cur':''}" data-i="${i}" tabindex="0" role="button" aria-label="第 ${i+1} 站 ${esc(stops[i].dataset.label)} ${esc(stops[i].dataset.name)}" style="--c:${c}"><circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(nr+8).toFixed(1)}"/><circle class="hl" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(nr+5).toFixed(1)}"/><circle class="b" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nr.toFixed(1)}"/><text class="t" x="${x.toFixed(1)}" y="${y.toFixed(1)}"${small?' style="font-size:9px"':''}>${i+1}</text></g>`}
+  if(cur>0){const[x,y]=xy(cur);h+=`<circle class="jp" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(nr+7).toFixed(1)}"/><circle class="jm" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(nr+7).toFixed(1)}"/>`}
+  const cs=stops[cur];
+  h+=`<g class="hub dn${cur===0?' cur':''}" data-i="0" tabindex="0" role="button" aria-label="第 1 站 出發點"><circle cx="${cx}" cy="${cy}" r="${S*.15}" fill="rgba(4,26,38,.85)" stroke="#e2b86a" stroke-width="2"/><image href="jonathan.jpg" x="${cx-S*.085}" y="${cy-S*.12}" width="${S*.17}" height="${S*.17}" clip-path="url(#dclip)" preserveAspectRatio="xMidYMid slice"/><circle cx="${cx}" cy="${cy-S*.035}" r="${S*.085}" fill="none" stroke="#e2b86a" stroke-width="2"/>
+    <text class="hubt" x="${cx}" y="${cy+S*.088}" style="font-size:${Math.max(12,S*.03).toFixed(1)}px">${esc(cs.dataset.label)}</text>${small?'':`<text class="hubs" x="${cx}" y="${cy+S*.118}">Jonathan 目前所在</text>`}</g>`;
+  dsvg.innerHTML=h;markSel()}
+function markSel(){dsvg.querySelectorAll('.dn').forEach(g=>g.classList.toggle('sel',+g.dataset.i===dsel));dsvg.querySelectorAll('.darc').forEach(a=>a.classList.toggle('on',+a.dataset.ch===chOf(dsel)));
+  if(DG){const[x,y]=DG.xy(dsel);const s2=stops[dsel];dtip.innerHTML=`<b>${esc(s2.dataset.label)}</b>${esc(s2.dataset.name)}`;dtip.style.left=x+'px';dtip.style.top=(dsel===0?y-DG.S*.15:y)+'px';dtip.style.opacity=1}
+  dlist.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===dsel))}
+function dList(){dchs.innerHTML=CHN.map((n,c)=>`<button type="button" role="tab" data-c="${c}" aria-selected="${c===dch}" style="--c:${CHC[c]}">${n}</button>`).join('');
+  dlist.innerHTML=stops.map((st,i)=>[st,i]).filter(([st,i])=>chOf(i)===dch).map(([st,i])=>`<li><button type="button" data-i="${i}" class="${i===cur?'cur':''}"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(st.dataset.label)}</b>${esc(st.dataset.name)}</button></li>`).join('');markSel()}
+function dPreview(i){dsel=i;const c=chOf(i);if(c!==dch){dch=c;dList()}
+  const st=stops[i],y=+st.dataset.year,cy2=+stops[cur].dataset.year,d=y-cy2;
+  const dist=i===cur?'目前所在位置':d<0?`往過去 ${-d} 年`:d>0?`往未來 ${d} 年`:'同一時代，換個場景';
+  dprev.innerHTML=`<p class="dk">第 ${i+1} 站 / ${N}・${CHN[c]}${c?' '+esc(CH[c]):''}</p><div class="dy">${esc(st.dataset.label)}</div><h3>${esc(st.dataset.name)}</h3><p class="dsum">${esc(SUM[i])}</p><div class="dmeta"><span>時空距離 <b>${dist}</b></span><span>航程進度 <b>${cur+1} → ${i+1}</b></span></div><button type="button" class="go" id="djump">${i===cur?'留在這裡，關閉儀表板':'啟動蟲洞，前往這一站 →'}</button>`;
+  $('#djump').onclick=()=>dJump(i);markSel()}
+function openDash(){if(busy||reading)return;dash.hidden=false;dsel=cur;dch=chOf(cur);dList();dDraw();dPreview(cur);
+  requestAnimationFrame(()=>{const g=dsvg.querySelector(`.dn[data-i="${cur}"]`);if(g)g.focus({preventScroll:true})})}
+function closeDash(){if(!dash.hidden){dash.hidden=true;dash.classList.remove('leaving');$('#menuBtn').focus({preventScroll:true})}}
+function dJump(i){if(i===cur){closeDash();return}
+  if(DG){const[x,y]=DG.xy(i);const r=dcomp.getBoundingClientRect(),q=$('#dashIn').getBoundingClientRect();dash.style.setProperty('--ox',(r.left-q.left+x)+'px');dash.style.setProperty('--oy',(r.top-q.top+y)+'px')}
+  dash.classList.add('leaving');setTimeout(()=>{dash.hidden=true;dash.classList.remove('leaving');go(i,false,true)},400)}
+dsvg.addEventListener('pointerdown',e=>{lastPT=e.pointerType||'mouse'});
+dsvg.addEventListener('pointerover',e=>{const g=e.target.closest('.dn');if(g&&lastPT!=='touch')dPreview(+g.dataset.i)});
+dsvg.addEventListener('click',e=>{const g=e.target.closest('.dn');if(g){const i=+g.dataset.i;if(lastPT==='touch'&&dsel!==i){dPreview(i);return}dJump(i);return}
+  const a=e.target.closest('.darc');if(a){const c=+a.dataset.ch;const f=stops.findIndex((x,i)=>i>0&&chOf(i)===c);if(f>=0)dPreview(f)}});
+dsvg.addEventListener('focusin',e=>{const g=e.target.closest('.dn');if(g)dPreview(+g.dataset.i)});
+dchs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dch=+b.dataset.c;dList();const f=stops.findIndex((x,i)=>chOf(i)===dch);if(f>=0)dPreview(f)});
+dlist.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!==dsel)dPreview(+b.dataset.i)});
+dlist.addEventListener('click',e=>{const b=e.target.closest('button');if(b)dJump(+b.dataset.i)});
+addEventListener('keydown',e=>{if(dash.hidden)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();dPreview(Math.min(N-1,dsel+1));const g=dsvg.querySelector(`.dn[data-i="${dsel}"]`);if(g)g.focus({preventScroll:true})}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();dPreview(Math.max(0,dsel-1));const g=dsvg.querySelector(`.dn[data-i="${dsel}"]`);if(g)g.focus({preventScroll:true})}
+  else if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();dJump(dsel)}
+  else if(e.key==='Home'){dPreview(0)}else if(e.key==='End'){dPreview(N-1)}});
+const roDash=new ResizeObserver(()=>{if(!dash.hidden)dDraw()});roDash.observe(dsvg);
+
+/* ===== boot sequence: starting the time machine ===== */
+const boot=$('#boot');
+function runBoot(){if(reduce.matches)return;
+  const log=$('#btlog'),bar=$('#btbar'),yr=$('#btyr');log.innerHTML='';bar.style.transition='none';bar.style.width='0';yr.textContent='0000';
+  boot.hidden=false;boot.classList.remove('out');boot.querySelectorAll('.bt-arc,.bt-lamps circle,.bt-ticks').forEach(x=>{x.style.animation='none';void x.getBoundingClientRect();x.style.animation=''});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='width 2.6s linear';bar.style.width='100%'}));
+  const L=['時空考察機 原型機一號：系統啟動','駕駛員 Jonathan（歷史學博士）：已就位','能量箱充能・蒸汽輔助系統：正常','主時環同步・全息投影裝置：上線','目的地鎖定：臺灣電力百年考察（研究基準日 2026.12.05）'];
+  const T=[];let ended=false;L.forEach((t,k)=>T.push(setTimeout(()=>{const p=document.createElement('p');p.textContent=t;log.appendChild(p)},200+k*430)));
+  let n=0;const yi=setInterval(()=>{n++;yr.textContent=n<24?String(1000+Math.floor(Math.random()*9000)):'2026';if(n>=24)clearInterval(yi)},100);
+  const finish=()=>{if(ended)return;ended=true;T.forEach(clearTimeout);clearInterval(yi);yr.textContent='2026';removeEventListener('keydown',kf,true);
+    boot.classList.add('out');worm('#9fc2ff',1,1100,null,.5);setTimeout(()=>{boot.hidden=true;boot.classList.remove('out');const g=$('.launch .go');if(stops[cur]&&stops[cur].classList.contains('launch')&&g)g.focus({preventScroll:true})},380)};
+  const kf=e=>{e.preventDefault();e.stopPropagation();finish()};
+  addEventListener('keydown',kf,true);boot.onclick=finish;T.push(setTimeout(finish,3050))}
+$('#dreplay').onclick=()=>{closeDash();runBoot()};
+let showBoot=!reduce.matches;try{if(sessionStorage.getItem('tmBoot'))showBoot=false;sessionStorage.setItem('tmBoot','1')}catch(_){}
+
 /* start */
 root.classList.add('tm');
 stops.forEach(s=>s.classList.remove('on'));
 void body.offsetWidth;
 const start=Math.max(0,idOf(location.hash.slice(1)));
 go(start,true);
+if(showBoot)runBoot();
 }
 </script>
 </body>
