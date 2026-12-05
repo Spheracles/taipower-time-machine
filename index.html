@@ -1618,7 +1618,7 @@ let showBoot=!reduce.matches;try{if(sessionStorage.getItem('tmBoot'))showBoot=fa
  const show=n=>{k=(n+imgs.length)%imgs.length;imgs.forEach((m,j)=>m.classList.toggle('on',j===k));dts.forEach((d,j)=>d.setAttribute('aria-current',j===k?'true':'false'));cap.textContent=imgs[k].dataset.cap};
  dts.forEach(d=>d.addEventListener('click',()=>show(+d.dataset.k)));
  box.addEventListener('pointerenter',()=>hold=true);box.addEventListener('pointerleave',()=>hold=false);
- let was=false,tk=0;setInterval(()=>{const on=reading||st.classList.contains('on');if(on&&!was){show(0);tk=0}was=on;if(!on||hold||reduce.matches||document.hidden)return;if(++tk>=3){tk=0;show(k+1)}},1000);}
+ let was=false,tk=0;setInterval(()=>{const on=reading||st.classList.contains('on');if(on&&!was){show(0);tk=0}was=on;if(!on||hold||reduce.matches||document.hidden)return;if(++tk>=4){tk=0;show(k+1)}},1000);}
 
 /* start */
 root.classList.add('tm');
