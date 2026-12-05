@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan 時空考察機 公仔版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=Oxanium:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#2b313b;color:#f4ecdc;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;left:max(4vw,16px);top:max(4vh,16px);width:min(430px,calc(100% - 32px));display:grid;gap:10px;pointer-events:none}
+.tag{justify-self:start;border:2px solid #e2b86a;color:#e2b86a;padding:2px 12px;border-radius:6px;font-weight:700;font-size:14px}
+h1{margin:0;font:900 clamp(32px,4vw,48px)/1.08 "Noto Serif TC",serif}
+.top p{margin:0;color:#d3d8e2}
+.ctl{position:fixed;left:max(4vw,16px);right:max(4vw,16px);bottom:max(4vh,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,a.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #c99a4c;background:rgba(18,22,32,.8);color:#f4ecdc;font:500 15px "Noto Sans TC",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.h{border-color:#5fe3ff;font-family:Oxanium,"Noto Sans TC",sans-serif;font-weight:700}
+button.h.on{background:#5fe3ff;color:#06222c}
+button:focus-visible,a.btn:focus-visible{outline:2px solid #5fe3ff;outline-offset:3px}
+.sp{flex:1}
+@media(max-width:700px){.top p{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="可拖曳旋轉的 Jonathan 時空考察機公仔 3D 模型"></canvas>
+<div class="top">
+  <span class="tag">公仔版・原型機一號</span>
+  <h1>Jonathan<br>時空考察機</h1>
+  <p>塞席爾巨龜歷史學博士與他的時光機：黃銅機身與齒輪、皮革座椅、發光能量箱與全息投影，站在附名牌的展示底座上。拖曳即可旋轉。</p>
+</div>
+<div class="ctl">
+  <button id="vf">正面</button><button id="vs">側面</button><button id="vb">背面</button><button id="vt">俯視</button><button id="spin">自動旋轉：開</button>
+  <span class="sp"></span>
+  <span id="holos"></span>
+  <a class="btn" href="./">回到台電時光機網站</a>
+</div>
+<script src="figurine.js"></script>
+<script>
+{
+const c=document.getElementById('c');
+const wide=()=>innerWidth>900?0.42:0;
+const F=createFigurine(c,{background:true,offset:wide(),spin:.22,scale:.85,maxScale:1,holoBig:'1888',holoSmall:'臺灣電業萌芽'});
+if(!F){document.querySelector('.top p').textContent='你的瀏覽器未啟用 WebGL，無法顯示 3D 模型。';}
+else{
+  let spin=true;
+  const view=(y,p)=>()=>{F.setSpin(0);spin=false;document.getElementById('spin').textContent='自動旋轉：關';F.setView(y,p)};
+  document.getElementById('vf').onclick=view(-.55,.2);document.getElementById('vs').onclick=view(-1.5,.12);
+  document.getElementById('vb').onclick=view(2.5,.25);document.getElementById('vt').onclick=view(-.4,.95);
+  document.getElementById('spin').onclick=e=>{spin=!spin;F.setSpin(spin?.22:0);e.target.textContent=spin?'自動旋轉：開':'自動旋轉：關'};
+  const H=[['1888','臺灣電業萌芽'],['1946','國營重建'],['2026','新一輪轉型'],['2035','長期行動路線圖'],['HOME','回到家中']];
+  const box=document.getElementById('holos');
+  H.forEach(([b,s],i)=>{const x=document.createElement('button');x.className='h'+(i?'':' on');x.textContent=b;x.setAttribute('aria-label','全息投影：'+b+' '+s);
+    x.onclick=()=>{F.setHolo(b,s);box.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x))};box.appendChild(x)});
+  box.style.display='flex';box.style.gap='8px';box.style.flexWrap='wrap';
+}
+}
+</script>
+</body>
+</html>
