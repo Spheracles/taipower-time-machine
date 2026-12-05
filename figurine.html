@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonathan 時空考察機 公仔版</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=Oxanium:wght@700&display=swap" rel="stylesheet">
@@ -44,7 +47,7 @@ button:focus-visible,a.btn:focus-visible{outline:2px solid #5fe3ff;outline-offse
 {
 const c=document.getElementById('c');
 const wide=()=>innerWidth>900?0.42:0;
-const F=createFigurine(c,{background:true,offset:wide(),spin:.22,scale:.85,maxScale:1,holoBig:'1888',holoSmall:'臺灣電業萌芽'});
+const F=createFigurine(c,{background:true,offset:wide(),dist:5.6,spin:.18,scale:.75,maxScale:1,holoBig:'1888',holoSmall:'臺灣電業萌芽'});
 if(!F){document.querySelector('.top p').textContent='你的瀏覽器未啟用 WebGL，無法顯示 3D 模型。';}
 else{
   let spin=true;
