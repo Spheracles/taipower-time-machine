@@ -433,9 +433,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
-<section class="stop" id="sources" data-era="grid" data-year="2025" data-label="2025" data-name="各類電源評估" data-ch="2">
+<section class="stop srcart" id="sources" data-nopilot="1" data-era="grid" data-year="2025" data-label="2025" data-name="各類電源評估" data-ch="2">
   <div class="wrap">
     <h2 class="r">各類電源經營特性與評估維度</h2>
+    <div class="srclay">
+    <figure class="srcfig r"><div class="artbox" data-show><img class="sl on" src="art-src-a.jpg" alt="台中發電廠的煤堆、取煤機與輸煤廊道，後方是多座煙囪與發電機組廠房，Jonathan 指向全息投影的燃煤發電流程" data-cap="燃煤火力發電｜代表場景：台中發電廠｜煤炭運輸設備、發電機組、煙囪與大型工業廠區" width="1600" height="900" loading="lazy"><img class="sl" src="art-src-b.jpg" alt="大潭發電廠的燃氣機組、煙囪與天然氣管線，海上停泊 LNG 運輸船，Jonathan 指向全息投影的複循環發電流程" data-cap="天然氣複循環發電｜代表場景：大潭發電廠｜燃氣渦輪機組、餘熱回收設備及天然氣輸送設施" width="1600" height="900" loading="lazy"><img class="sl" src="art-src-c.jpg" alt="明潭抽蓄電廠的上池、壓力水管與下池旁的發電廠房，Jonathan 指向全息投影的抽水與發電循環" data-cap="水力與抽蓄水力發電｜代表場景：明潭發電廠｜上下池、水庫、山體與抽蓄發電設備" width="1600" height="900" loading="lazy"><img class="sl" src="art-src-d.jpg" alt="彰化外海成排的離岸風機與海上變電站，海底電纜連接岸上變電所，Jonathan 指向全息投影的風電併網流程" data-cap="風力發電｜代表場景：彰化離岸風力發電場｜海上風機、海底電纜示意及沿海電力設施" width="1600" height="900" loading="lazy"><img class="sl" src="art-src-e.jpg" alt="台南鹽田上大片太陽能板與逆變器、變壓器設施，白鷺鷥站在水邊，Jonathan 指向全息投影的光電併網流程" data-cap="太陽光電｜代表場景：台南鹽田光電場｜大規模太陽能板、逆變器及電力併網設施" width="1600" height="900" loading="lazy"><img class="sl" src="art-src-f.jpg" alt="宜蘭山林間冒著蒸汽的地熱井、管線與發電廠房，Jonathan 指向全息投影的地層熱能發電剖面" data-cap="地熱發電｜代表場景：宜蘭仁澤地熱發電廠｜地熱井、熱交換設備、管線及山林環境" width="1600" height="900" loading="lazy"><img class="sl" src="art-src-g.jpg" alt="核三廠兩座圓頂反應器與廠區，工程人員檢查管線與設備，Jonathan 指向全息投影的核安防護與監控系統" data-cap="現代核能設施與安全管理｜代表場景：核三廠｜現代廠房、安全維護及設備檢查" width="1600" height="900" loading="lazy"></div>
+      <figcaption><p class="artcap" aria-live="polite"><b>圖片說明</b><span class="slcapt">燃煤火力發電｜代表場景：台中發電廠｜煤炭運輸設備、發電機組、煙囪與大型工業廠區</span></p><div class="sldots" role="group" aria-label="切換圖片"><button type="button" data-k="0" aria-label="第 1 張：燃煤火力發電" aria-current="true"></button><button type="button" data-k="1" aria-label="第 2 張：天然氣複循環發電"></button><button type="button" data-k="2" aria-label="第 3 張：水力與抽蓄水力發電"></button><button type="button" data-k="3" aria-label="第 4 張：風力發電"></button><button type="button" data-k="4" aria-label="第 5 張：太陽光電"></button><button type="button" data-k="5" aria-label="第 6 張：地熱發電"></button><button type="button" data-k="6" aria-label="第 7 張：現代核能設施與安全管理"></button></div></figcaption></figure>
     <div class="cols">
       <div class="card r" style="border-top:4px solid #c08a4a"><h3>燃煤與燃氣</h3><p>燃煤具大容量與穩定輸出優勢，但受碳排與空污限制；燃氣調度彈性佳，但面臨LNG進口與價格風險。</p></div>
       <div class="card r" style="border-top:4px solid #9a7cf0"><h3>核能</h3><p>核能具低碳與能量密度高優勢，提供穩定電力；主要限制在於核安、核廢料、除役及執照取得等挑戰。</p></div>
@@ -445,6 +448,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="figt">評估維度</p>
       <div class="chips" style="margin:10px 0 14px"><span class="chip">全生命週期成本</span><span class="chip">可用容量</span><span class="chip">調度特性</span><span class="chip">安全</span><span class="chip">排碳</span><span class="chip">土地與環境影響</span></div>
       <p>能源選擇須綜合考量全生命週期成本、可用容量、調度特性、安全、排碳、土地與環境影響，而非僅比較每度發電成本。</p>
+    </div>
     </div>
   </div>
 </section>
@@ -1089,6 +1093,13 @@ body[data-nopilot="1"] #pilot{opacity:0;visibility:hidden}
 @media(min-width:1101px){.ss .scene.art{inset:auto;left:var(--g);right:calc(min(440px,34vw) + var(--g)*2);top:50%;transform:translateY(-50%);aspect-ratio:16/9;max-height:calc(100% - var(--hud) - var(--rail) - 40px);border-radius:16px;overflow:hidden;border:1px solid rgba(219,168,101,.5);box-shadow:0 18px 50px rgba(0,0,0,.5)}.ss.hist.arts{justify-content:flex-end;padding-bottom:calc(var(--rail) + 28px)}.ss .plate{width:min(440px,34vw)}.ss .slcap{bottom:12px}}
 @media(max-width:1100px){.ss .scene.art{height:auto;min-height:0;aspect-ratio:16/9}}
 #pilot{transition:transform 1.1s cubic-bezier(.6,0,.2,1),right 1.1s cubic-bezier(.6,0,.2,1),opacity .5s,visibility .5s}
+.artbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b0d12}
+.artbox .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease-in-out}
+.artbox .sl.on{opacity:1}
+.srcfig{margin:0}.srcfig figcaption{margin-top:6px}
+.srclay{display:grid;gap:18px;margin-bottom:16px}
+.srclay .cols{margin:0}
+@media(min-width:1101px){.tm .stop.srcart:not(.hist):not(.launch){padding-right:var(--g)}.srcart .wrap{max-width:1280px;width:100%}.srclay{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:'fig cols' 'fig dims';align-items:start}.srclay .srcfig{grid-area:fig}.srclay>.cols{grid-area:cols}.srclay>.card{grid-area:dims;margin:0;padding:14px 18px}.srclay>.card .chips{margin:6px 0 8px!important}.srclay .cols{grid-template-columns:1fr;display:grid;gap:12px}.srclay .card{padding:14px 18px}.srclay .card p{font-size:15px;line-height:1.6}}
 </style>
 <div id="pilot" aria-label="Jonathan 駕駛的時空考察機，可拖曳旋轉">
   <div class="pshadow"></div>
@@ -1552,7 +1563,7 @@ let showBoot=!reduce.matches;try{if(sessionStorage.getItem('tmBoot'))showBoot=fa
 
 
 /* ===== art slideshows ===== */
-document.querySelectorAll('.scene.art[data-show]').forEach(box=>{const st=box.closest('.stop'),imgs=[...box.querySelectorAll('.sl')],dts=[...st.querySelectorAll('.sldots button')],cap=st.querySelector('.slcapt');let k=0,hold=false;
+document.querySelectorAll('[data-show]').forEach(box=>{const st=box.closest('.stop'),imgs=[...box.querySelectorAll('.sl')],dts=[...st.querySelectorAll('.sldots button')],cap=st.querySelector('.slcapt');let k=0,hold=false;
  const show=n=>{k=(n+imgs.length)%imgs.length;imgs.forEach((m,j)=>m.classList.toggle('on',j===k));dts.forEach((d,j)=>d.setAttribute('aria-current',j===k?'true':'false'));if(cap)cap.textContent=imgs[k].dataset.cap};
  dts.forEach(d=>d.addEventListener('click',()=>{show(+d.dataset.k);tk=0}));
  box.addEventListener('pointerenter',()=>hold=true);box.addEventListener('pointerleave',()=>hold=false);
